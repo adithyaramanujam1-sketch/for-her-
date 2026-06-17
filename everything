@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    font-family:'Cormorant Garamond',serif;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    max-width:700px;
+    margin:auto;
+    font-size:1.2rem;
+    opacity:.85;
+    line-height:1.8;
+}
+
+.typewriter{
+    color:#f7c873;
+}
+
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    font-size:3rem;
+    text-align:center;
+    margin-bottom:50px;
+    font-family:'Cormorant Garamond',serif;
+}
+
+.card{
+    max-width:900px;
+    margin:auto;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:20px;
+    line-height:2;
+}
+
+.quote{
+    text-align:center;
+    font-size:1.5rem;
+    font-style:italic;
+    color:#f7c873;
+}
+
+.reasons{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.reason{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:15px;
+}
+
+footer{
+    padding:80px 20px;
+    text-align:center;
+}
+
+footer h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:3rem;
+}
+
+footer p{
+    margin-top:20px;
+    opacity:.8;
+}
+
+.heart{
+    color:#ff5e7a;
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>To My Favorite Person</h1>
+        <p class="typewriter"></p>
+    </div>
+</div>
+
+<section>
+    <h2 class="section-title">What You Mean To Me</h2>
+
+    <div class="card">
+
+        I always looked up at the sky longing for light,
+        longing for hope.
+
+        I never realized I had already found it in someone.
+
+        Someone beautiful.
+        Someone kind.
+        Someone who unknowingly became my comfort.
+
+        You crossed every standard of beauty,
+        not because of how you look,
+        but because of who you are.
+
+        You became one of the most important people in my life,
+        and every memory with you means more to me than words can explain.
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">I'm Sorry</h2>
+
+    <div class="card">
+
+        I know there were moments when I hurt you.
+
+        I know there were times when my actions made things harder than they needed to be.
+
+        This isn't an excuse.
+
+        It's simply me acknowledging that you deserved better from me in those moments.
+
+        If I could undo the pain I've caused,
+        I would.
+
+        All I can do now is tell you that I'm genuinely sorry,
+        and that I never wanted to become a reason for your sadness.
+
+        Thank you for staying patient with me,
+        even when I didn't deserve it.
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Why You're Special</h2>
+
+    <div class="reasons">
+
+        <div class="reason">
+            Your smile can change someone's entire day.
+        </div>
+
+        <div class="reason">
+            You care deeply for people.
+        </div>
+
+        <div class="reason">
+            You inspire me to become better.
+        </div>
+
+        <div class="reason">
+            You make ordinary moments unforgettable.
+        </div>
+
+        <div class="reason">
+            You bring warmth wherever you go.
+        </div>
+
+        <div class="reason">
+            You are stronger than you realize.
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="quote">
+        "Thank you for every memory, every lesson, every smile, and every moment."
+    </div>
+</section>
+
+<footer>
+    <h2>With Love <span class="heart">♥</span></h2>
+    <p>Forever grateful that our paths crossed.</p>
+</footer>
+
+<script>
+
+const text = `Before I found you, I was looking for hope everywhere.
+Then one day, I realized the light I was searching for was already standing in front of me.`;
+
+let i = 0;
+
+function typing(){
+    if(i < text.length){
+        document.querySelector(".typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing,40);
+    }
+}
+
+typing();
+
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<120;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2,
+        d:Math.random()*1
+    });
+}
+
+function draw(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="rgba(247,200,115,0.8)";
+
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+
+        p.y += p.d;
+
+        if(p.y>canvas.height){
+            p.y=0;
+            p.x=Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
